@@ -30,14 +30,20 @@ jobs:
       - run: go mod download
       # Kept out of the release build so a signed build never changes deps.
       - name: go mod tidy
-        run: |
-          go mod tidy -diff
-          (cd tools/goreleaser && go mod tidy -diff)
+        run: go mod tidy -diff
       - run: go build -v .
       - name: Run linters
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.14.0
+      # tools/goreleaser pins its own Go version, which can be ahead of the provider's.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: "tools/goreleaser/go.mod"
+          cache: false
+      - name: go mod tidy (tools/goreleaser)
+        working-directory: tools/goreleaser
+        run: go mod tidy -diff
 
   generate:
     runs-on: ubuntu-latest
