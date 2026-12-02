@@ -138,6 +138,8 @@ func (r *objectTypeResource) Schema(_ context.Context, _ resource.SchemaRequest,
 				Computed:    true,
 				Description: "Passes this object type's attributes to its descendants, which then report inherited = true. Set on the topmost object type only. Forces replacement.",
 				PlanModifiers: []planmodifier.Bool{
+					// Descendants leave it unset; without this any change to one plans it unknown and replaces it.
+					boolplanmodifier.UseStateForUnknown(),
 					boolplanmodifier.RequiresReplace(),
 				},
 			},

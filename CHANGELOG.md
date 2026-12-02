@@ -1,3 +1,9 @@
+## 1.0.3
+
+BUG FIXES:
+
+* `jiraassets_object_type`: a change to a child type no longer replaces it via an unset `inherited`.
+
 ## 1.0.0-beta (Unreleased)
 
 FEATURES:
