@@ -23,14 +23,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: "tools/goreleaser/go.mod"
           cache: false
       - name: Build GoReleaser
         working-directory: tools/goreleaser
         run: go build -o "${RUNNER_TEMP}/goreleaser" github.com/goreleaser/goreleaser/v2
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: "go.mod"
           cache: false
@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
       # GoReleaser is pinned in tools/goreleaser/go.mod so Dependabot bumps it; its
       # Go floor can outrun ours, so build it with its own toolchain first.
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: "tools/goreleaser/go.mod"
           # Avoid a cache poisoned by other workflows leaking into signed builds.
@@ -64,7 +64,7 @@ jobs:
       - name: Build GoReleaser
         working-directory: tools/goreleaser
         run: go build -o "${RUNNER_TEMP}/goreleaser" github.com/goreleaser/goreleaser/v2
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: "go.mod"
           cache: false
