@@ -97,6 +97,12 @@ jobs:
         run: |
           prerelease=false
           [[ "$GITHUB_REF_NAME" == *-* ]] && prerelease=true
+          # Immutable releases reject uploads once published, so stage assets on a draft.
+          if [[ "$(gh release view "$GITHUB_REF_NAME" --json isDraft -q .isDraft 2>/dev/null)" == false ]]; then
+            echo "::error::$GITHUB_REF_NAME is already published and immutable; cut a new tag"
+            exit 1
+          fi
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" --verify-tag --notes "" --prerelease="$prerelease"
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --notes "" --prerelease="$prerelease"
           gh release upload "$GITHUB_REF_NAME" --clobber release.tar.gz pkg/*
+          gh release edit "$GITHUB_REF_NAME" --draft=false
